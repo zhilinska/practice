@@ -15,7 +15,7 @@ if not any(symbol.isdigit() for symbol in password): #цифра
     x += 1
 allowed = string.ascii_lowercase + string.ascii_uppercase + string.digits + '*-#'
 if not all(symbol in allowed for symbol in password): #допустимые
-    print('в пароле отсутствуют специальные символы')
+    print('в пароле ипользуются непредусмотренные символы')
     x += 1
 ssym = '*-#'
 if not any(symbol in ssym for symbol in password):
