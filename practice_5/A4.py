@@ -1,15 +1,138 @@
-def search(protein, seq):
+class protein:
+    def __init__(self, org, chain):
+#        self.name = name 
+        self.org = org 
+        self.chain = chain
 
-    return
+def sep(file_s):
+    with open(file_s, 'r') as sequences_0:
+        list = sequences_0.read()
+    proteins={}
+    for grup in list.split("\n"):
+        if not grup:         # если строка пустая — пропускаем
+            continue
+        grup = grup.split("\t")
+        n = 3
+        acid = grup[2]
+        while any(lit.isdigit() for lit in acid):
+            place = acid.find(str(n))
+            if place == -1:
+                int(n) 
+                n +=1
+            else:
+                acid = acid.replace(str(n) + acid[place + 1], acid[place + 1] * n)
+            
+        proteins[grup[0]] = protein(grup[1], acid)
+    return proteins
 
-sequenses_0 = open("commands.0.txt", 'r')
+def search(file_g, seq):
+    with open(file_g, 'a') as genedata:
+        print("search", seq, sep="\t", file=genedata)
+        print(F'{"organism":30}', "protein", file=genedata)
+        x = 0
+        for name in proteins:
+            protein = proteins[name].chain
+            if protein.find(seq) > -1:
+                print(f"{proteins[name].org:30}", name, file=genedata)
+                x += 1
+        if x == 0:
+            genedata.write("NOT FOUND\n")
+        print('-' * 80, file=genedata)
+
+def diff(file_g, protein1, protein2):
+    with open(file_g, 'a') as genedata:
+        print("diff", protein1, protein2, sep="\t", file=genedata)
+        genedata.write("amino-acids difference:\n")
+        if protein1 not in proteins and protein2 not in proteins:
+            print("MISSING:", protein1, protein2, sep='\t', file=genedata)
+        elif protein1 not in proteins:
+            print("MISSING:", protein1, sep='\t', file=genedata)
+        elif protein2 not in proteins:
+            print("MISSING:", protein2, sep='\t', file=genedata)
+        else:
+            prot1 = proteins[protein1].chain
+            prot2 = proteins[protein2].chain
+            x = 0
+
+            if len(prot1) > len(prot2):
+                n = len(prot2)
+            else:
+                n = len(prot1)
+
+            for i in range(n):
+                if prot1[i] != prot2[i]:
+                    x += 1
+            x += abs(len(prot2) - len(prot1))
+            genedata.write(str(x) + '\n')
+        print('-' * 80, file=genedata)
+
+def mode(file_g, protein):
+    with open(file_g, 'a') as genedata:
+        print("mode", protein, sep="\t", file=genedata)
+        genedata.write("amino-acid occurs:\n")
+        if protein not in proteins:
+            print("MISSING:", protein, sep='\t', file=genedata)
+        else:
+            counts = {}
+            prot = proteins[protein].chain
+            for i in range(len(prot)):
+                counts[prot[i]] = counts.get(prot[i], 0) + 1
+            rep = None
+            for lit in counts:
+                if rep == None:
+                    rep = lit
+                elif counts[lit] == counts[rep] and lit < rep:
+                    rep = lit                
+                elif counts[lit] > counts[rep]:
+                    rep = lit
+            print(f"{rep:10}", counts[rep], file=genedata)
+        print('-' * 80, file=genedata)
+
+ 
+def fin(file_c, file_g):
+    with open(file_g, 'a') as genedata:
+        genedata.write('Zhilinskaya Diana\n')
+        genedata.write('Genetic Searching\n')
+        print('-' * 80, file=genedata)
+    with open(file_c, 'r') as commands_0:
+        
+        c = 1    
+        list = commands_0.read()
+        for grup in list.split("\n"):
+            if not grup:         # если строка пустая — пропускаем
+                continue
+            grup = grup.split("\t")
+            with open(file_g, 'a') as genedata:
+                genedata.write(F'{c:0>3}\t')
+            if len(grup) == 3:
+                diff(file_g, grup[1], grup[2])
+            if len(grup) == 2:
+                if grup[0] == 'search':
+                    n = 3
+                    acid = grup[1]
+                    while any(lit.isdigit() for lit in acid):
+                        place = acid.find(str(n))
+                        if place == -1:
+                            int(n) 
+                            n +=1
+                        else:
+                            acid = acid.replace(str(n) + acid[place + 1], acid[place + 1] * n)
+                                
+                    search(file_g, acid)
+                else:
+                    mode(file_g, grup[1])
+            c+=1
+                    
 
 
 
-sequenses_0.close()
+with open('genedata.0.txt', 'w') as genedata:
+    pass
 
-commands_0 = open('commands.0.txt', 'r')
+proteins = sep('sequences.0.txt')
+fin('commands.0.txt', 'genedata.0.txt')
+
+    
 
 
 
-commands_0.close()
