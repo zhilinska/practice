@@ -130,6 +130,18 @@ with open('genedata.0.txt', 'w') as genedata:
 proteins = sep('sequences.0.txt')
 fin('commands.0.txt', 'genedata.0.txt')
 
+with open('genedata.1.txt', 'w') as genedata:
+    pass
+
+proteins = sep('sequences.1.txt')
+fin('commands.1.txt', 'genedata.1.txt')
+
+with open('genedata.2.txt', 'w') as genedata:
+    pass
+
+proteins = sep('sequences.2.txt')
+fin('commands.2.txt', 'genedata.2.txt')
+
     
 
 
